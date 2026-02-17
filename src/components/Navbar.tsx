@@ -24,31 +24,29 @@ const Navbar = () => {
   return (
     <motion.nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-background/90 backdrop-blur-md border-b border-border" : "bg-transparent"
+        scrolled ? "bg-card/95 backdrop-blur-md shadow-sm border-b border-border" : "bg-transparent"
       }`}
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-4 py-4">
-        <a href="#" className="font-serif text-xl font-bold gold-gradient">
-          DD Chess
+        <a href="#" className="font-display text-xl font-bold brand-gradient">
+          ♟ DD Chess
         </a>
 
-        {/* Desktop */}
         <div className="hidden md:flex items-center gap-6">
           {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors"
             >
               {l.label}
             </a>
           ))}
         </div>
 
-        {/* Mobile toggle */}
         <button
           className="md:hidden text-foreground"
           onClick={() => setOpen(!open)}
@@ -58,10 +56,9 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile menu */}
       {open && (
         <motion.div
-          className="md:hidden bg-background/95 backdrop-blur-md border-b border-border px-4 pb-6"
+          className="md:hidden bg-card/98 backdrop-blur-md border-b border-border px-4 pb-6"
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           transition={{ duration: 0.2 }}
@@ -70,7 +67,7 @@ const Navbar = () => {
             <a
               key={l.href}
               href={l.href}
-              className="block py-3 text-muted-foreground hover:text-primary transition-colors"
+              className="block py-3 font-semibold text-muted-foreground hover:text-primary transition-colors"
               onClick={() => setOpen(false)}
             >
               {l.label}

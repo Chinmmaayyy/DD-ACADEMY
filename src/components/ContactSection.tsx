@@ -5,43 +5,43 @@ import { Button } from "@/components/ui/button";
 
 const ContactSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section id="contact" className="section-padding" ref={ref}>
       <div className="max-w-2xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-2">
-            Get In <span className="gold-gradient">Touch</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-2">
+            Get In <span className="brand-gradient">Touch</span>
           </h2>
-          <div className="w-16 h-0.5 bg-primary mx-auto mt-4 mb-10" />
+          <div className="w-16 h-1 bg-secondary rounded-full mx-auto mt-4 mb-10" />
         </motion.div>
 
         <motion.div
-          className="gold-border-glow rounded-2xl p-8 sm:p-12 bg-card gold-glow"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={isInView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 0.7, delay: 0.15 }}
+          className="friendly-card p-8 sm:p-12"
+          initial={{ opacity: 0, y: 25 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
           <div className="text-5xl mb-4">♚</div>
-          <h3 className="text-2xl font-serif font-bold text-foreground mb-1">
+          <h3 className="text-2xl font-display font-bold text-foreground mb-1">
             Dipak Dhuri
           </h3>
-          <p className="text-primary font-medium text-sm tracking-widest uppercase mb-6">
+          <p className="text-primary font-bold text-sm tracking-wide uppercase mb-6">
             Chess Coach
           </p>
-          <p className="text-xl text-foreground font-semibold mb-8">
+          <p className="text-xl text-foreground font-bold mb-8">
             +91 99206 05578
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button
               size="lg"
-              className="bg-primary text-primary-foreground hover:bg-gold-light text-base px-8 py-6 font-semibold"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 text-base px-8 py-6 font-bold rounded-full shadow-lg shadow-primary/20"
               asChild
             >
               <a href="tel:+919920605578">
@@ -51,8 +51,7 @@ const ContactSection = () => {
             </Button>
             <Button
               size="lg"
-              variant="outline"
-              className="border-primary/40 text-primary hover:bg-primary/10 text-base px-8 py-6 font-semibold"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 text-base px-8 py-6 font-bold rounded-full shadow-lg shadow-accent/20"
               asChild
             >
               <a
