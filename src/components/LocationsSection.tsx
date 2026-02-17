@@ -23,39 +23,38 @@ const locations = [
 
 const LocationsSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section id="locations" className="section-padding" ref={ref}>
       <div className="max-w-6xl mx-auto">
         <motion.div
           className="text-center mb-14"
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold mb-2">
-            Our <span className="gold-gradient">Locations</span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold mb-2">
+            Our <span className="brand-gradient">Locations</span>
           </h2>
-          <div className="w-16 h-0.5 bg-primary mx-auto mt-4" />
+          <div className="w-16 h-1 bg-secondary rounded-full mx-auto mt-4" />
         </motion.div>
 
         <div className="grid sm:grid-cols-2 gap-6">
           {locations.map((loc, i) => (
             <motion.div
               key={i}
-              className="gold-border-glow rounded-xl p-6 bg-card hover:bg-secondary/50 transition-all group"
-              initial={{ opacity: 0, y: 30 }}
+              className="friendly-card p-6"
+              initial={{ opacity: 0, y: 25 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.1 * i }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              transition={{ duration: 0.45, delay: 0.1 * i }}
             >
               <div className="flex items-start gap-4">
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center mt-0.5">
+                <div className="flex-shrink-0 w-11 h-11 rounded-2xl pastel-bg-peach flex items-center justify-center mt-0.5">
                   <MapPin className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-serif font-semibold text-foreground mb-1">
+                  <h3 className="text-base font-display font-semibold text-foreground mb-1">
                     {loc.name}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">

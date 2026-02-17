@@ -1,11 +1,11 @@
 const Footer = () => {
   return (
-    <footer className="border-t border-border py-10 px-4 text-center">
+    <footer className="border-t border-border py-10 px-4 text-center bg-card">
       <div className="max-w-4xl mx-auto">
-        <h3 className="text-xl font-serif font-bold gold-gradient mb-1">
-          DD Chess Academy
+        <h3 className="text-xl font-display font-bold brand-gradient mb-1">
+          ♟ DD Chess Academy
         </h3>
-        <p className="text-muted-foreground text-sm mb-2">
+        <p className="text-muted-foreground text-sm font-semibold mb-2">
           Chess Classes – Beginners to Advanced
         </p>
         <p className="text-muted-foreground text-sm mb-4">
