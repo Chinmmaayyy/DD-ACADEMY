@@ -1,9 +1,10 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const [photoLoaded, setPhotoLoaded] = useState(true);
 
   return (
     <section id="about" className="section-padding" ref={ref}>
@@ -41,20 +42,44 @@ const AboutSection = () => {
 
           <motion.div
             className="friendly-card p-8 text-center"
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+            transition={{ duration: 0.65, delay: 0.3 }}
           >
-            <div className="text-5xl mb-4">♚</div>
+            <motion.div
+              className="text-5xl mb-4"
+              initial={{ rotate: -12, opacity: 0 }}
+              animate={isInView ? { rotate: 0, opacity: 1 } : {}}
+              transition={{ duration: 0.55, delay: 0.38 }}
+            >
+              ♚
+            </motion.div>
             <h3 className="text-2xl font-display font-bold text-foreground mb-1">
               Dipak Dhuri
             </h3>
             <p className="text-primary font-bold text-sm tracking-wide uppercase">
               Chess Coach
             </p>
-            <div className="mt-6 w-20 h-20 rounded-full bg-muted mx-auto flex items-center justify-center border-2 border-primary/20">
-              <span className="text-muted-foreground text-xs font-semibold">Photo</span>
-            </div>
+            <motion.div
+              className="mt-6 w-28 h-28 rounded-full bg-muted mx-auto overflow-hidden border-2 border-primary/20 shadow-lg shadow-primary/10"
+              initial={{ opacity: 0, y: 10 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.45 }}
+            >
+              {photoLoaded ? (
+                <img
+                  src="/dipak_sir.png"
+                  alt="Dipak Dhuri"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                  onError={() => setPhotoLoaded(false)}
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground text-sm font-semibold">
+                  DIPAK
+                </div>
+              )}
+            </motion.div>
           </motion.div>
         </div>
       </div>

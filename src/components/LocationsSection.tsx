@@ -1,23 +1,27 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { MapPin } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
 
 const locations = [
   {
     name: "Atharva Playgroup",
     address: "Devikrupa Bungalow, Nandivali Road, Opp. B.R. Jewellers, Near Parag Bunglow, Dombivli (E)",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Atharva+Playgroup+Devikrupa+Bungalow+Nandivali+Road+Dombivli+East",
   },
   {
     name: "Atharva Playgroup",
     address: "A/01, Prathamesh Apartment, Opp. Laxmi Park, 90 Feet Circle Road, Thakurli (E)",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Atharva+Playgroup+Prathamesh+Apartment+Thakurli+East",
   },
   {
     name: "Little Krishna's Preschool & Kidzcare",
     address: "102–103, Anand Deep Bldg, Ursekar Wadi, Near Madhuban Theatre, Dombivli (E)",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Little+Krishna's+Preschool+Anand+Deep+Bldg+Dombivli+East",
   },
   {
     name: "SMV Art Hub",
     address: "Cornel, Flat No.105, Building No.10, Regency Anantam, Dombivli (E)",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=SMV+Art+Hub+Regency+Anantam+Dombivli+East",
   },
 ];
 
@@ -44,12 +48,12 @@ const LocationsSection = () => {
           {locations.map((loc, i) => (
             <motion.div
               key={i}
-              className="friendly-card p-6"
+              className="friendly-card p-6 flex flex-col justify-between"
               initial={{ opacity: 0, y: 25 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: 0.1 * i }}
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-4 mb-4">
                 <div className="flex-shrink-0 w-11 h-11 rounded-2xl pastel-bg-peach flex items-center justify-center mt-0.5">
                   <MapPin className="h-5 w-5 text-primary" />
                 </div>
@@ -62,6 +66,17 @@ const LocationsSection = () => {
                   </p>
                 </div>
               </div>
+              
+              <a
+                href={loc.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-primary/5 hover:bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider rounded-xl transition-all group overflow-hidden relative"
+              >
+                <Navigation className="h-3.5 w-3.5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                Get Directions
+                <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300 -z-1" />
+              </a>
             </motion.div>
           ))}
         </div>

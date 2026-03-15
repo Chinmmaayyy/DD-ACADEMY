@@ -3,30 +3,40 @@ import { Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const floatingPieces = [
-  { piece: "♚", size: 50, left: "8%", top: "20%", delay: 0 },
-  { piece: "♛", size: 45, left: "85%", top: "15%", delay: 1 },
-  { piece: "♟", size: 35, left: "15%", top: "70%", delay: 0.5 },
-  { piece: "♞", size: 40, left: "78%", top: "65%", delay: 1.5 },
-  { piece: "♜", size: 38, left: "50%", top: "80%", delay: 2 },
+  { piece: "♚", size: 60, left: "5%", top: "15%", delay: 0, rotate: -15 },
+  { piece: "♛", size: 55, left: "88%", top: "12%", delay: 1, rotate: 12 },
+  { piece: "♟", size: 40, left: "12%", top: "75%", delay: 0.5, rotate: 20 },
+  { piece: "♞", size: 50, left: "82%", top: "70%", delay: 1.5, rotate: -25 },
+  { piece: "♜", size: 45, left: "48%", top: "85%", delay: 2, rotate: 10 },
+  { piece: "♝", size: 42, left: "92%", top: "45%", delay: 0.8, rotate: -15 },
+  { piece: "♟", size: 35, left: "3%", top: "50%", delay: 1.2, rotate: 10 },
 ];
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pastel-bg-sky">
-      {/* Soft decorative blobs */}
-      <div className="absolute top-10 left-10 w-72 h-72 rounded-full bg-primary/5 blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-secondary/10 blur-3xl" />
-      <div className="absolute top-1/3 right-1/4 w-60 h-60 rounded-full bg-accent/5 blur-3xl" />
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky to-background">
+      {/* soft decorative background elements */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[120px] animate-pulse" />
+        <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] rounded-full bg-secondary/10 blur-[120px] animate-pulse" />
+      </div>
 
-      {/* Floating chess pieces - gentle */}
+      {/* Grid Pattern Overlay */}
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] pointer-events-none" />
+
+      {/* Floating chess pieces with improved motion */}
       {floatingPieces.map((p, i) => (
         <motion.div
           key={i}
-          className="absolute text-primary/15 select-none pointer-events-none"
+          className="absolute text-primary/20 select-none pointer-events-none font-serif"
           style={{ fontSize: p.size, left: p.left, top: p.top }}
-          animate={{ y: [0, -12, 0] }}
+          animate={{ 
+            y: [0, -25, 0],
+            rotate: [p.rotate, p.rotate + 15, p.rotate],
+            scale: [1, 1.05, 1]
+          }}
           transition={{
-            duration: 5 + i,
+            duration: 6 + i,
             repeat: Infinity,
             ease: "easeInOut",
             delay: p.delay,
@@ -36,26 +46,34 @@ const HeroSection = () => {
         </motion.div>
       ))}
 
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: "backOut" }}
         >
-          <span className="inline-block px-5 py-2 rounded-full text-sm font-bold border-2 border-secondary text-secondary-foreground bg-secondary/20 mb-6">
-            🏆 Regular Chess – 5 Years & Above
+          <span className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold border-2 border-secondary/50 text-secondary-foreground bg-secondary/15 backdrop-blur-sm mb-10 shadow-sm">
+            <span className="animate-bounce">🏆</span> Regular Chess – 5 Years & Above
           </span>
         </motion.div>
 
         <motion.h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold mb-4 tracking-tight"
-          initial={{ opacity: 0, y: 25 }}
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-black mb-6 tracking-tight drop-shadow-sm"
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
         >
-          <span className="brand-gradient">DD Chess</span>
+          <span className="brand-gradient drop-shadow-md">DD Chess</span>
           <br />
-          <span className="text-foreground">Academy</span>
+          <span className="text-foreground relative">
+            Academy
+            <motion.span 
+              className="absolute -bottom-2 left-1/4 right-1/4 h-2 bg-secondary/30 rounded-full -z-1"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 1, duration: 0.8 }}
+            />
+          </span>
         </motion.h1>
 
         <motion.p
