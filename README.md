@@ -1,73 +1,156 @@
-# Welcome to your Lovable project
+# ♚ DD Chess Academy
 
-## Project info
+A modern, responsive website for **DD Chess Academy** — a professional chess coaching institute founded and run by **Dipak Dhuri**, a FIDE-licensed National Arbiter and FIDE Trainer based in Dombivli, Maharashtra, India.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+> *"Build Strategy. Build Confidence. Master the Game."*
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## 📋 Table of Contents
 
-**Use Lovable**
+- [About](#about)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Available Scripts](#available-scripts)
+- [Project Structure](#project-structure)
+- [Contact](#contact)
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+---
 
-Changes made via Lovable will be committed automatically to this repo.
+## About
 
-**Use your preferred IDE**
+DD Chess Academy offers chess coaching for students aged **5 years and above**, across three levels:
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- **Beginners** — Learn the fundamentals of the game
+- **Intermediate** — Develop positional understanding and tactics
+- **Advanced** — Sharpen endgames, openings, and competitive play
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+**Head Coach:** Dipak Dhuri
+- FIDE ID: 25061305
+- National Arbiter (Licensed since 2018)
+- FIDE Trainer
+- Standard Rating: 1716 | Rapid: 1703 | Blitz: 1701
 
-Follow these steps:
+**Class Timings:** 7:00 PM – 8:30 PM (Daily)
+
+---
+
+## Features
+
+The website includes the following sections:
+
+- **Hero** — Animated landing section with call-to-action buttons
+- **About** — Coach profile, FIDE credentials, and academy philosophy
+- **Testimonials** — Student and parent reviews
+- **What Students Learn** — Curriculum overview (openings, tactics, endgames, etc.)
+- **Benefits** — Key advantages of joining the academy
+- **Class Timing** — Daily schedule at a glance
+- **Locations** — Four centre locations across Dombivli (E) and Thakurli (E)
+- **Gallery** — Photo gallery from academy events
+- **Contact** — Phone and WhatsApp contact details
+- **WhatsApp Button** — Persistent floating button for quick contact
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| [React 18](https://react.dev/) | UI framework |
+| [TypeScript](https://www.typescriptlang.org/) | Type safety |
+| [Vite](https://vitejs.dev/) | Build tool & dev server |
+| [Tailwind CSS](https://tailwindcss.com/) | Utility-first styling |
+| [shadcn/ui](https://ui.shadcn.com/) | Accessible UI components |
+| [Framer Motion](https://www.framer.com/motion/) | Animations |
+| [React Router](https://reactrouter.com/) | Client-side routing |
+| [Lucide React](https://lucide.dev/) | Icons |
+| [Vitest](https://vitest.dev/) | Unit testing |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- npm (comes with Node.js)
+
+### Installation
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# 1. Clone the repository
+git clone https://github.com/Chinmmaayyy/DD-ACADEMY.git
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# 2. Navigate into the project directory
+cd DD-ACADEMY
 
-# Step 3: Install the necessary dependencies.
-npm i
+# 3. Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 4. Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at `http://localhost:8080` (or the port shown in your terminal).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
+## Available Scripts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+| Script | Description |
+|---|---|
+| `npm run dev` | Start the development server with hot reload |
+| `npm run build` | Build the project for production |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint to check for code issues |
+| `npm run test` | Run the test suite with Vitest |
+| `npm run test:watch` | Run tests in watch mode |
 
-## What technologies are used for this project?
+---
 
-This project is built with:
+## Project Structure
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```
+DD-ACADEMY/
+├── public/                 # Static assets (images, robots.txt)
+├── src/
+│   ├── components/         # React UI components
+│   │   ├── Navbar.tsx
+│   │   ├── HeroSection.tsx
+│   │   ├── AboutSection.tsx
+│   │   ├── TestimonialsSection.tsx
+│   │   ├── LearnSection.tsx
+│   │   ├── BenefitsSection.tsx
+│   │   ├── TimingSection.tsx
+│   │   ├── LocationsSection.tsx
+│   │   ├── GallerySection.tsx
+│   │   ├── ContactSection.tsx
+│   │   ├── Footer.tsx
+│   │   └── WhatsAppButton.tsx
+│   ├── hooks/              # Custom React hooks
+│   ├── lib/                # Utility functions
+│   ├── pages/              # Page components (Index, NotFound)
+│   ├── test/               # Test setup and unit tests
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tailwind.config.ts
+├── tsconfig.json
+└── vite.config.ts
+```
 
-## How can I deploy this project?
+---
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Contact
 
-## Can I connect a custom domain to my Lovable project?
+**DD Chess Academy**
+- 📞 Phone / WhatsApp: [+91 99206 05578](tel:+919920605578)
+- 📍 Dombivli (E) & Thakurli (E), Maharashtra, India
 
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+**Locations:**
+1. Atharva Playgroup — Devikrupa Bungalow, Nandivali Road, Dombivli (E)
+2. Atharva Playgroup — A/01, Prathamesh Apartment, 90 Feet Circle Road, Thakurli (E)
+3. Little Krishna's Preschool & Kidzcare — Anand Deep Bldg, Dombivli (E)
+4. SMV Art Hub — Regency Anantam, Dombivli (E)
