@@ -100,7 +100,7 @@ const AboutSection = () => {
                 <p>
                   With a legacy dating back to <span className="text-foreground font-semibold">1978</span>, 
                   Coach Dipak Dhuri brings decades of strategic expertise to the chessboard. As a 
-                  officially licensed <span className="text-foreground font-semibold">National Arbiter</span> (Member since 2018), 
+                  officially licensed <span className="text-foreground font-semibold">National Arbiter </span> (Member since 2018), 
                   he combines competitive prowess with a deep understanding of international chess regulations.
                 </p>
                 <p>
